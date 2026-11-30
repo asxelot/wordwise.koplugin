@@ -22,6 +22,13 @@
 --   level_most      = "5 — most hints"             (hint-level 5 label)
 --   font_size_menu  = "Hint font size: %1"         (%1 = number)
 --   font_size_title = "Hint font size"             (spin-widget title)
+--   font_menu       = "Hint font: %1"              (%1 = "<font>, <size>[, bold]")
+--   font_title      = "Hint font"                  (font-picker title)
+--   font_default    = "Default font"               (menu radio: built-in face)
+--   font_choose     = "Choose font: %1"            (%1 = font name; opens picker)
+--   bold            = "Bold hints"                 (menu toggle)
+--   bold_short      = "bold"                       (suffix in font_menu's %1)
+--   default         = "Default"                    (font name shown for default)
 --
 -- "Word Wise" is kept as a Latin product name across scripts, matching how
 -- Kindle presents the feature name. "%1" placeholders and the "\n" / "(*.db)"
@@ -39,6 +46,10 @@ return {
         level_most = "5 — meeste wenke",
         font_size_menu = "Wenk-lettergrootte: %1",
         font_size_title = "Wenk-lettergrootte",
+        font_menu = "Wenk-lettertipe: %1",
+        font_title = "Wenk-lettertipe",
+        font_default = "Verstek-lettertipe", font_choose = "Kies lettertipe: %1",
+        bold = "Vet wenke", bold_short = "vet", default = "Verstek",
     },
     ar = {
         know = "أعرف هذه الكلمة بالفعل", show = "إظهار تلميح Word Wise",
@@ -52,6 +63,10 @@ return {
         level_most = "5 — أكثر التلميحات",
         font_size_menu = "حجم خط التلميح: %1",
         font_size_title = "حجم خط التلميح",
+        font_menu = "خط التلميح: %1",
+        font_title = "خط التلميح",
+        font_default = "الخط الافتراضي", font_choose = "اختيار الخط: %1",
+        bold = "تلميحات غامقة", bold_short = "غامق", default = "افتراضي",
     },
     be = {
         know = "Я ўжо ведаю гэтае слова", show = "Паказаць падказку Word Wise",
@@ -65,6 +80,10 @@ return {
         level_most = "5 — найбольш падказак",
         font_size_menu = "Памер шрыфту падказак: %1",
         font_size_title = "Памер шрыфту падказак",
+        font_menu = "Шрыфт падказак: %1",
+        font_title = "Шрыфт падказак",
+        font_default = "Шрыфт па змаўчанні", font_choose = "Выбраць шрыфт: %1",
+        bold = "Тлустыя падказкі", bold_short = "тлусты", default = "Па змаўчанні",
     },
     bg_BG = {
         know = "Вече знам тази дума", show = "Показване на подсказка Word Wise",
@@ -78,6 +97,10 @@ return {
         level_most = "5 — най-много подсказки",
         font_size_menu = "Размер на шрифта на подсказките: %1",
         font_size_title = "Размер на шрифта на подсказките",
+        font_menu = "Шрифт на подсказките: %1",
+        font_title = "Шрифт на подсказките",
+        font_default = "Шрифт по подразбиране", font_choose = "Избор на шрифт: %1",
+        bold = "Удебелени подсказки", bold_short = "удебелен", default = "По подразбиране",
     },
     bn = {
         know = "আমি এই শব্দটি ইতিমধ্যে জানি", show = "Word Wise ইঙ্গিত দেখান",
@@ -91,6 +114,10 @@ return {
         level_most = "5 — সর্বাধিক ইঙ্গিত",
         font_size_menu = "ইঙ্গিতের ফন্ট আকার: %1",
         font_size_title = "ইঙ্গিতের ফন্ট আকার",
+        font_menu = "ইঙ্গিতের ফন্ট: %1",
+        font_title = "ইঙ্গিতের ফন্ট",
+        font_default = "ডিফল্ট ফন্ট", font_choose = "ফন্ট বেছে নিন: %1",
+        bold = "গাঢ় ইঙ্গিত", bold_short = "গাঢ়", default = "ডিফল্ট",
     },
     ca = {
         know = "Ja conec aquesta paraula", show = "Mostra el suggeriment de Word Wise",
@@ -104,6 +131,10 @@ return {
         level_most = "5 — més suggeriments",
         font_size_menu = "Mida de la lletra del suggeriment: %1",
         font_size_title = "Mida de la lletra del suggeriment",
+        font_menu = "Lletra del suggeriment: %1",
+        font_title = "Lletra del suggeriment",
+        font_default = "Lletra per defecte", font_choose = "Tria la lletra: %1",
+        bold = "Suggeriments en negreta", bold_short = "negreta", default = "Per defecte",
     },
     cs = {
         know = "Toto slovo už znám", show = "Zobrazit nápovědu Word Wise",
@@ -117,6 +148,10 @@ return {
         level_most = "5 — nejvíce nápověd",
         font_size_menu = "Velikost písma nápovědy: %1",
         font_size_title = "Velikost písma nápovědy",
+        font_menu = "Písmo nápovědy: %1",
+        font_title = "Písmo nápovědy",
+        font_default = "Výchozí písmo", font_choose = "Vybrat písmo: %1",
+        bold = "Tučná nápověda", bold_short = "tučně", default = "Výchozí",
     },
     cy = {
         know = "Rwy'n gwybod y gair hwn eisoes", show = "Dangos awgrym Word Wise",
@@ -130,6 +165,10 @@ return {
         level_most = "5 — y mwyaf o awgrymiadau",
         font_size_menu = "Maint ffont yr awgrym: %1",
         font_size_title = "Maint ffont yr awgrym",
+        font_menu = "Ffont yr awgrym: %1",
+        font_title = "Ffont yr awgrym",
+        font_default = "Ffont rhagosodedig", font_choose = "Dewis ffont: %1",
+        bold = "Awgrymiadau trwm", bold_short = "trwm", default = "Rhagosodiad",
     },
     da = {
         know = "Jeg kender allerede dette ord", show = "Vis Word Wise-tip",
@@ -143,6 +182,10 @@ return {
         level_most = "5 — flest tips",
         font_size_menu = "Skriftstørrelse for tip: %1",
         font_size_title = "Skriftstørrelse for tip",
+        font_menu = "Skrifttype for tip: %1",
+        font_title = "Skrifttype for tip",
+        font_default = "Standardskrifttype", font_choose = "Vælg skrifttype: %1",
+        bold = "Fede tip", bold_short = "fed", default = "Standard",
     },
     de = {
         know = "Ich kenne dieses Wort bereits", show = "Word-Wise-Hinweis anzeigen",
@@ -156,6 +199,10 @@ return {
         level_most = "5 — die meisten Hinweise",
         font_size_menu = "Schriftgröße der Hinweise: %1",
         font_size_title = "Schriftgröße der Hinweise",
+        font_menu = "Schriftart der Hinweise: %1",
+        font_title = "Schriftart der Hinweise",
+        font_default = "Standardschriftart", font_choose = "Schriftart wählen: %1",
+        bold = "Hinweise fett", bold_short = "fett", default = "Standard",
     },
     el = {
         know = "Γνωρίζω ήδη αυτή τη λέξη", show = "Εμφάνιση υπόδειξης Word Wise",
@@ -169,6 +216,10 @@ return {
         level_most = "5 — περισσότερες υποδείξεις",
         font_size_menu = "Μέγεθος γραμματοσειράς υπόδειξης: %1",
         font_size_title = "Μέγεθος γραμματοσειράς υπόδειξης",
+        font_menu = "Γραμματοσειρά υπόδειξης: %1",
+        font_title = "Γραμματοσειρά υπόδειξης",
+        font_default = "Προεπιλεγμένη γραμματοσειρά", font_choose = "Επιλογή γραμματοσειράς: %1",
+        bold = "Έντονες υποδείξεις", bold_short = "έντονα", default = "Προεπιλογή",
     },
     en_GB = {
         know = "I already know this word", show = "Show Word Wise hint",
@@ -182,6 +233,10 @@ return {
         level_most = "5 — most hints",
         font_size_menu = "Hint font size: %1",
         font_size_title = "Hint font size",
+        font_menu = "Hint font: %1",
+        font_title = "Hint font",
+        font_default = "Default font", font_choose = "Choose font: %1",
+        bold = "Bold hints", bold_short = "bold", default = "Default",
     },
     eo = {
         know = "Mi jam konas ĉi tiun vorton", show = "Montri Word Wise-sugeston",
@@ -195,6 +250,10 @@ return {
         level_most = "5 — plej multaj sugestoj",
         font_size_menu = "Tipara grandeco de sugestoj: %1",
         font_size_title = "Tipara grandeco de sugestoj",
+        font_menu = "Tiparo de sugestoj: %1",
+        font_title = "Tiparo de sugestoj",
+        font_default = "Defaŭlta tiparo", font_choose = "Elekti tiparon: %1",
+        bold = "Grasaj sugestoj", bold_short = "grasa", default = "Defaŭlta",
     },
     es = {
         know = "Ya conozco esta palabra", show = "Mostrar sugerencia de Word Wise",
@@ -208,6 +267,10 @@ return {
         level_most = "5 — más sugerencias",
         font_size_menu = "Tamaño de letra de la sugerencia: %1",
         font_size_title = "Tamaño de letra de la sugerencia",
+        font_menu = "Letra de la sugerencia: %1",
+        font_title = "Letra de la sugerencia",
+        font_default = "Letra predeterminada", font_choose = "Elegir letra: %1",
+        bold = "Sugerencias en negrita", bold_short = "negrita", default = "Predeterminada",
     },
     et = {
         know = "Ma juba tean seda sõna", show = "Kuva Word Wise'i vihje",
@@ -221,6 +284,10 @@ return {
         level_most = "5 — kõige rohkem vihjeid",
         font_size_menu = "Vihje fondi suurus: %1",
         font_size_title = "Vihje fondi suurus",
+        font_menu = "Vihje font: %1",
+        font_title = "Vihje font",
+        font_default = "Vaikefont", font_choose = "Vali font: %1",
+        bold = "Paksud vihjed", bold_short = "paks", default = "Vaikimisi",
     },
     eu = {
         know = "Hitz hau dagoeneko ezagutzen dut", show = "Erakutsi Word Wise aholkua",
@@ -234,6 +301,10 @@ return {
         level_most = "5 — aholku gehien",
         font_size_menu = "Aholkuaren letra-tamaina: %1",
         font_size_title = "Aholkuaren letra-tamaina",
+        font_menu = "Aholkuaren letra-tipoa: %1",
+        font_title = "Aholkuaren letra-tipoa",
+        font_default = "Letra-tipo lehenetsia", font_choose = "Aukeratu letra-tipoa: %1",
+        bold = "Aholkuak lodiz", bold_short = "lodia", default = "Lehenetsia",
     },
     fa = {
         know = "من این کلمه را از قبل می‌دانم", show = "نمایش راهنمای Word Wise",
@@ -247,6 +318,10 @@ return {
         level_most = "5 — بیشترین راهنما",
         font_size_menu = "اندازهٔ قلم راهنما: %1",
         font_size_title = "اندازهٔ قلم راهنما",
+        font_menu = "قلم راهنما: %1",
+        font_title = "قلم راهنما",
+        font_default = "قلم پیش‌فرض", font_choose = "انتخاب قلم: %1",
+        bold = "راهنمای پررنگ", bold_short = "پررنگ", default = "پیش‌فرض",
     },
     fi = {
         know = "Tiedän tämän sanan jo", show = "Näytä Word Wise -vihje",
@@ -260,6 +335,10 @@ return {
         level_most = "5 — eniten vihjeitä",
         font_size_menu = "Vihjeen fonttikoko: %1",
         font_size_title = "Vihjeen fonttikoko",
+        font_menu = "Vihjeen fontti: %1",
+        font_title = "Vihjeen fontti",
+        font_default = "Oletusfontti", font_choose = "Valitse fontti: %1",
+        bold = "Lihavoidut vihjeet", bold_short = "lihavoitu", default = "Oletus",
     },
     fr = {
         know = "Je connais déjà ce mot", show = "Afficher l'astuce Word Wise",
@@ -273,6 +352,10 @@ return {
         level_most = "5 — le plus d'astuces",
         font_size_menu = "Taille de police de l'astuce : %1",
         font_size_title = "Taille de police de l'astuce",
+        font_menu = "Police de l'astuce : %1",
+        font_title = "Police de l'astuce",
+        font_default = "Police par défaut", font_choose = "Choisir la police : %1",
+        bold = "Astuces en gras", bold_short = "gras", default = "Par défaut",
     },
     ga = {
         know = "Tá an focal seo ar eolas agam cheana", show = "Taispeáin leid Word Wise",
@@ -286,6 +369,10 @@ return {
         level_most = "5 — an méid is mó leideanna",
         font_size_menu = "Clómhéid na leide: %1",
         font_size_title = "Clómhéid na leide",
+        font_menu = "Cló na leide: %1",
+        font_title = "Cló na leide",
+        font_default = "Cló réamhshocraithe", font_choose = "Roghnaigh cló: %1",
+        bold = "Leideanna troma", bold_short = "trom", default = "Réamhshocrú",
     },
     gl = {
         know = "Xa coñezo esta palabra", show = "Mostrar suxestión de Word Wise",
@@ -299,6 +386,10 @@ return {
         level_most = "5 — máis suxestións",
         font_size_menu = "Tamaño da letra da suxestión: %1",
         font_size_title = "Tamaño da letra da suxestión",
+        font_menu = "Letra da suxestión: %1",
+        font_title = "Letra da suxestión",
+        font_default = "Letra predeterminada", font_choose = "Escoller letra: %1",
+        bold = "Suxestións en negra", bold_short = "negra", default = "Predeterminada",
     },
     he = {
         know = "אני כבר יודע את המילה הזאת", show = "הצג רמז של Word Wise",
@@ -312,6 +403,10 @@ return {
         level_most = "5 — הכי הרבה רמזים",
         font_size_menu = "גודל גופן הרמז: %1",
         font_size_title = "גודל גופן הרמז",
+        font_menu = "גופן הרמז: %1",
+        font_title = "גופן הרמז",
+        font_default = "גופן ברירת מחדל", font_choose = "בחירת גופן: %1",
+        bold = "רמזים מודגשים", bold_short = "מודגש", default = "ברירת מחדל",
     },
     hi = {
         know = "मुझे यह शब्द पहले से पता है", show = "Word Wise संकेत दिखाएँ",
@@ -325,6 +420,10 @@ return {
         level_most = "5 — सर्वाधिक संकेत",
         font_size_menu = "संकेत फ़ॉन्ट आकार: %1",
         font_size_title = "संकेत फ़ॉन्ट आकार",
+        font_menu = "संकेत फ़ॉन्ट: %1",
+        font_title = "संकेत फ़ॉन्ट",
+        font_default = "डिफ़ॉल्ट फ़ॉन्ट", font_choose = "फ़ॉन्ट चुनें: %1",
+        bold = "बोल्ड संकेत", bold_short = "बोल्ड", default = "डिफ़ॉल्ट",
     },
     hr = {
         know = "Već znam ovu riječ", show = "Prikaži Word Wise savjet",
@@ -338,6 +437,10 @@ return {
         level_most = "5 — najviše savjeta",
         font_size_menu = "Veličina fonta savjeta: %1",
         font_size_title = "Veličina fonta savjeta",
+        font_menu = "Font savjeta: %1",
+        font_title = "Font savjeta",
+        font_default = "Zadani font", font_choose = "Odaberi font: %1",
+        bold = "Podebljani savjeti", bold_short = "podebljano", default = "Zadano",
     },
     hu = {
         know = "Már ismerem ezt a szót", show = "Word Wise tipp megjelenítése",
@@ -351,6 +454,10 @@ return {
         level_most = "5 — legtöbb tipp",
         font_size_menu = "Tipp betűmérete: %1",
         font_size_title = "Tipp betűmérete",
+        font_menu = "Tipp betűtípusa: %1",
+        font_title = "Tipp betűtípusa",
+        font_default = "Alapértelmezett betűtípus", font_choose = "Betűtípus választása: %1",
+        bold = "Félkövér tippek", bold_short = "félkövér", default = "Alapértelmezett",
     },
     ia = {
         know = "Io ja cognosce iste parola", show = "Monstrar le suggestion Word Wise",
@@ -364,6 +471,10 @@ return {
         level_most = "5 — le maximo de suggestiones",
         font_size_menu = "Dimension del typo de suggestion: %1",
         font_size_title = "Dimension del typo de suggestion",
+        font_menu = "Typo de suggestion: %1",
+        font_title = "Typo de suggestion",
+        font_default = "Typo predefinite", font_choose = "Seliger typo: %1",
+        bold = "Suggestiones in grasse", bold_short = "grasse", default = "Predefinite",
     },
     id = {
         know = "Saya sudah tahu kata ini", show = "Tampilkan petunjuk Word Wise",
@@ -377,6 +488,10 @@ return {
         level_most = "5 — petunjuk terbanyak",
         font_size_menu = "Ukuran font petunjuk: %1",
         font_size_title = "Ukuran font petunjuk",
+        font_menu = "Font petunjuk: %1",
+        font_title = "Font petunjuk",
+        font_default = "Font bawaan", font_choose = "Pilih font: %1",
+        bold = "Petunjuk tebal", bold_short = "tebal", default = "Bawaan",
     },
     ie = {
         know = "Yo ja conosse ti parol", show = "Monstrar li indicie Word Wise",
@@ -390,6 +505,10 @@ return {
         level_most = "5 — max indicies",
         font_size_menu = "Grandore del scritura del indicie: %1",
         font_size_title = "Grandore del scritura del indicie",
+        font_menu = "Scritura del indicie: %1",
+        font_title = "Scritura del indicie",
+        font_default = "Scritura predefinit", font_choose = "Selecter scritura: %1",
+        bold = "Indicies in grass", bold_short = "grass", default = "Predefinit",
     },
     it_IT = {
         know = "Conosco già questa parola", show = "Mostra suggerimento Word Wise",
@@ -403,6 +522,10 @@ return {
         level_most = "5 — più suggerimenti",
         font_size_menu = "Dimensione carattere del suggerimento: %1",
         font_size_title = "Dimensione carattere del suggerimento",
+        font_menu = "Carattere del suggerimento: %1",
+        font_title = "Carattere del suggerimento",
+        font_default = "Carattere predefinito", font_choose = "Scegli carattere: %1",
+        bold = "Suggerimenti in grassetto", bold_short = "grassetto", default = "Predefinito",
     },
     ja = {
         know = "この単語はもう知っています", show = "Word Wise のヒントを表示",
@@ -416,6 +539,10 @@ return {
         level_most = "5 — 最も多くのヒント",
         font_size_menu = "ヒントのフォントサイズ：%1",
         font_size_title = "ヒントのフォントサイズ",
+        font_menu = "ヒントのフォント：%1",
+        font_title = "ヒントのフォント",
+        font_default = "デフォルトのフォント", font_choose = "フォントを選択：%1",
+        bold = "ヒントを太字にする", bold_short = "太字", default = "デフォルト",
     },
     ka = {
         know = "ამ სიტყვას უკვე ვიცნობ", show = "Word Wise-ის მინიშნების ჩვენება",
@@ -429,6 +556,10 @@ return {
         level_most = "5 — ყველაზე მეტი მინიშნება",
         font_size_menu = "მინიშნების შრიფტის ზომა: %1",
         font_size_title = "მინიშნების შრიფტის ზომა",
+        font_menu = "მინიშნების შრიფტი: %1",
+        font_title = "მინიშნების შრიფტი",
+        font_default = "ნაგულისხმევი შრიფტი", font_choose = "შრიფტის არჩევა: %1",
+        bold = "მუქი მინიშნებები", bold_short = "მუქი", default = "ნაგულისხმევი",
     },
     kab = {
         know = "Ssneɣ yakan awal-a", show = "Sken talɣut Word Wise",
@@ -442,6 +573,10 @@ return {
         level_most = "5 — ugar n tilɣa",
         font_size_menu = "Teɣzi n usekkil n telɣut: %1",
         font_size_title = "Teɣzi n usekkil n telɣut",
+        font_menu = "Asekkil n telɣut: %1",
+        font_title = "Asekkil n telɣut",
+        font_default = "Asekkil amezwer", font_choose = "Fren asekkil: %1",
+        bold = "Tilɣa s uzuran", bold_short = "azuran", default = "Amezwer",
     },
     kn = {
         know = "ಈ ಪದ ನನಗೆ ಈಗಾಗಲೇ ತಿಳಿದಿದೆ", show = "Word Wise ಸುಳಿವು ತೋರಿಸಿ",
@@ -455,6 +590,10 @@ return {
         level_most = "5 — ಗರಿಷ್ಠ ಸುಳಿವುಗಳು",
         font_size_menu = "ಸುಳಿವಿನ ಫಾಂಟ್ ಗಾತ್ರ: %1",
         font_size_title = "ಸುಳಿವಿನ ಫಾಂಟ್ ಗಾತ್ರ",
+        font_menu = "ಸುಳಿವಿನ ಫಾಂಟ್: %1",
+        font_title = "ಸುಳಿವಿನ ಫಾಂಟ್",
+        font_default = "ಡೀಫಾಲ್ಟ್ ಫಾಂಟ್", font_choose = "ಫಾಂಟ್ ಆಯ್ಕೆಮಾಡಿ: %1",
+        bold = "ದಪ್ಪ ಸುಳಿವುಗಳು", bold_short = "ದಪ್ಪ", default = "ಡೀಫಾಲ್ಟ್",
     },
     ko_KR = {
         know = "이 단어를 이미 알고 있습니다", show = "Word Wise 힌트 표시",
@@ -468,6 +607,10 @@ return {
         level_most = "5 — 가장 많은 힌트",
         font_size_menu = "힌트 글꼴 크기: %1",
         font_size_title = "힌트 글꼴 크기",
+        font_menu = "힌트 글꼴: %1",
+        font_title = "힌트 글꼴",
+        font_default = "기본 글꼴", font_choose = "글꼴 선택: %1",
+        bold = "힌트 굵게", bold_short = "굵게", default = "기본값",
     },
     lt_LT = {
         know = "Šį žodį jau žinau", show = "Rodyti Word Wise patarimą",
@@ -481,6 +624,10 @@ return {
         level_most = "5 — daugiausia patarimų",
         font_size_menu = "Patarimų šrifto dydis: %1",
         font_size_title = "Patarimų šrifto dydis",
+        font_menu = "Patarimų šriftas: %1",
+        font_title = "Patarimų šriftas",
+        font_default = "Numatytasis šriftas", font_choose = "Pasirinkti šriftą: %1",
+        bold = "Paryškinti patarimai", bold_short = "paryškinta", default = "Numatytasis",
     },
     lv = {
         know = "Es jau zinu šo vārdu", show = "Rādīt Word Wise padomu",
@@ -494,6 +641,10 @@ return {
         level_most = "5 — visvairāk padomu",
         font_size_menu = "Padoma fonta izmērs: %1",
         font_size_title = "Padoma fonta izmērs",
+        font_menu = "Padoma fonts: %1",
+        font_title = "Padoma fonts",
+        font_default = "Noklusējuma fonts", font_choose = "Izvēlēties fontu: %1",
+        bold = "Treknraksta padomi", bold_short = "treknraksts", default = "Noklusējums",
     },
     mk = {
         know = "Веќе го знам овој збор", show = "Прикажи совет Word Wise",
@@ -507,6 +658,10 @@ return {
         level_most = "5 — најмногу совети",
         font_size_menu = "Големина на фонтот на советите: %1",
         font_size_title = "Големина на фонтот на советите",
+        font_menu = "Фонт на советите: %1",
+        font_title = "Фонт на советите",
+        font_default = "Стандарден фонт", font_choose = "Избери фонт: %1",
+        bold = "Задебелени совети", bold_short = "задебелено", default = "Стандардно",
     },
     ms = {
         know = "Saya sudah tahu perkataan ini", show = "Tunjukkan petua Word Wise",
@@ -520,6 +675,10 @@ return {
         level_most = "5 — petua terbanyak",
         font_size_menu = "Saiz fon petua: %1",
         font_size_title = "Saiz fon petua",
+        font_menu = "Fon petua: %1",
+        font_title = "Fon petua",
+        font_default = "Fon lalai", font_choose = "Pilih fon: %1",
+        bold = "Petua tebal", bold_short = "tebal", default = "Lalai",
     },
     nb_NO = {
         know = "Jeg kan allerede dette ordet", show = "Vis Word Wise-hint",
@@ -533,6 +692,10 @@ return {
         level_most = "5 — flest hint",
         font_size_menu = "Skriftstørrelse for hint: %1",
         font_size_title = "Skriftstørrelse for hint",
+        font_menu = "Skrift for hint: %1",
+        font_title = "Skrift for hint",
+        font_default = "Standardskrift", font_choose = "Velg skrift: %1",
+        bold = "Fete hint", bold_short = "fet", default = "Standard",
     },
     nl_NL = {
         know = "Ik ken dit woord al", show = "Word Wise-hint tonen",
@@ -546,6 +709,10 @@ return {
         level_most = "5 — meeste hints",
         font_size_menu = "Lettergrootte hint: %1",
         font_size_title = "Lettergrootte hint",
+        font_menu = "Lettertype hint: %1",
+        font_title = "Lettertype hint",
+        font_default = "Standaardlettertype", font_choose = "Lettertype kiezen: %1",
+        bold = "Hints vetgedrukt", bold_short = "vet", default = "Standaard",
     },
     ["or"] = {
         know = "ମୁଁ ଏହି ଶବ୍ଦ ପୂର୍ବରୁ ଜାଣେ", show = "Word Wise ସୂଚନା ଦେଖାନ୍ତୁ",
@@ -559,6 +726,10 @@ return {
         level_most = "5 — ସର୍ବାଧିକ ସୂଚନା",
         font_size_menu = "ସୂଚନା ଫଣ୍ଟ ଆକାର: %1",
         font_size_title = "ସୂଚନା ଫଣ୍ଟ ଆକାର",
+        font_menu = "ସୂଚନା ଫଣ୍ଟ: %1",
+        font_title = "ସୂଚନା ଫଣ୍ଟ",
+        font_default = "ଡିଫଲ୍ଟ ଫଣ୍ଟ", font_choose = "ଫଣ୍ଟ ବାଛନ୍ତୁ: %1",
+        bold = "ମୋଟା ସୂଚନା", bold_short = "ମୋଟା", default = "ଡିଫଲ୍ଟ",
     },
     pl = {
         know = "Znam już to słowo", show = "Pokaż wskazówkę Word Wise",
@@ -572,6 +743,10 @@ return {
         level_most = "5 — najwięcej wskazówek",
         font_size_menu = "Rozmiar czcionki wskazówek: %1",
         font_size_title = "Rozmiar czcionki wskazówek",
+        font_menu = "Czcionka wskazówek: %1",
+        font_title = "Czcionka wskazówek",
+        font_default = "Domyślna czcionka", font_choose = "Wybierz czcionkę: %1",
+        bold = "Pogrubione wskazówki", bold_short = "pogrubienie", default = "Domyślna",
     },
     pt_BR = {
         know = "Já conheço esta palavra", show = "Mostrar dica do Word Wise",
@@ -585,6 +760,10 @@ return {
         level_most = "5 — mais dicas",
         font_size_menu = "Tamanho da fonte da dica: %1",
         font_size_title = "Tamanho da fonte da dica",
+        font_menu = "Fonte da dica: %1",
+        font_title = "Fonte da dica",
+        font_default = "Fonte padrão", font_choose = "Escolher fonte: %1",
+        bold = "Dicas em negrito", bold_short = "negrito", default = "Padrão",
     },
     pt_PT = {
         know = "Já conheço esta palavra", show = "Mostrar sugestão do Word Wise",
@@ -598,6 +777,10 @@ return {
         level_most = "5 — mais sugestões",
         font_size_menu = "Tamanho do tipo de letra da sugestão: %1",
         font_size_title = "Tamanho do tipo de letra da sugestão",
+        font_menu = "Tipo de letra da sugestão: %1",
+        font_title = "Tipo de letra da sugestão",
+        font_default = "Tipo de letra predefinido", font_choose = "Escolher tipo de letra: %1",
+        bold = "Sugestões a negrito", bold_short = "negrito", default = "Predefinido",
     },
     ro = {
         know = "Știu deja acest cuvânt", show = "Afișează indiciul Word Wise",
@@ -611,6 +794,10 @@ return {
         level_most = "5 — cele mai multe indicii",
         font_size_menu = "Dimensiunea fontului indiciului: %1",
         font_size_title = "Dimensiunea fontului indiciului",
+        font_menu = "Fontul indiciului: %1",
+        font_title = "Fontul indiciului",
+        font_default = "Font implicit", font_choose = "Alege fontul: %1",
+        bold = "Indicii îngroșate", bold_short = "îngroșat", default = "Implicit",
     },
     ro_MD = {
         know = "Știu deja acest cuvânt", show = "Afișează indiciul Word Wise",
@@ -624,6 +811,10 @@ return {
         level_most = "5 — cele mai multe indicii",
         font_size_menu = "Dimensiunea fontului indiciului: %1",
         font_size_title = "Dimensiunea fontului indiciului",
+        font_menu = "Fontul indiciului: %1",
+        font_title = "Fontul indiciului",
+        font_default = "Font implicit", font_choose = "Alege fontul: %1",
+        bold = "Indicii îngroșate", bold_short = "îngroșat", default = "Implicit",
     },
     ru = {
         know = "Я уже знаю это слово", show = "Показать подсказку Word Wise",
@@ -637,6 +828,10 @@ return {
         level_most = "5 — больше всего подсказок",
         font_size_menu = "Размер шрифта подсказок: %1",
         font_size_title = "Размер шрифта подсказок",
+        font_menu = "Шрифт подсказок: %1",
+        font_title = "Шрифт подсказок",
+        font_default = "Шрифт по умолчанию", font_choose = "Выбрать шрифт: %1",
+        bold = "Жирные подсказки", bold_short = "жирный", default = "По умолчанию",
     },
     si = {
         know = "මම මේ වචනය දැනටමත් දනිමි", show = "Word Wise ඉඟිය පෙන්වන්න",
@@ -650,6 +845,10 @@ return {
         level_most = "5 — වැඩිම ඉඟි",
         font_size_menu = "ඉඟි අකුරු ප්‍රමාණය: %1",
         font_size_title = "ඉඟි අකුරු ප්‍රමාණය",
+        font_menu = "ඉඟි අකුරු: %1",
+        font_title = "ඉඟි අකුරු",
+        font_default = "පෙරනිමි අකුරු", font_choose = "අකුරු තෝරන්න: %1",
+        bold = "තද ඉඟි", bold_short = "තද", default = "පෙරනිමි",
     },
     sk = {
         know = "Toto slovo už poznám", show = "Zobraziť pomôcku Word Wise",
@@ -663,6 +862,10 @@ return {
         level_most = "5 — najviac pomôcok",
         font_size_menu = "Veľkosť písma pomôcok: %1",
         font_size_title = "Veľkosť písma pomôcok",
+        font_menu = "Písmo pomôcok: %1",
+        font_title = "Písmo pomôcok",
+        font_default = "Predvolené písmo", font_choose = "Vybrať písmo: %1",
+        bold = "Tučné pomôcky", bold_short = "tučné", default = "Predvolené",
     },
     sl = {
         know = "To besedo že poznam", show = "Pokaži namig Word Wise",
@@ -676,6 +879,10 @@ return {
         level_most = "5 — največ namigov",
         font_size_menu = "Velikost pisave namigov: %1",
         font_size_title = "Velikost pisave namigov",
+        font_menu = "Pisava namigov: %1",
+        font_title = "Pisava namigov",
+        font_default = "Privzeta pisava", font_choose = "Izberi pisavo: %1",
+        bold = "Krepki namigi", bold_short = "krepko", default = "Privzeto",
     },
     sr = {
         know = "Већ знам ову реч", show = "Прикажи Word Wise савет",
@@ -689,6 +896,10 @@ return {
         level_most = "5 — највише савета",
         font_size_menu = "Величина фонта савета: %1",
         font_size_title = "Величина фонта савета",
+        font_menu = "Фонт савета: %1",
+        font_title = "Фонт савета",
+        font_default = "Подразумевани фонт", font_choose = "Изабери фонт: %1",
+        bold = "Подебљани савети", bold_short = "подебљано", default = "Подразумевано",
     },
     sv = {
         know = "Jag kan redan det här ordet", show = "Visa Word Wise-tips",
@@ -702,6 +913,10 @@ return {
         level_most = "5 — flest tips",
         font_size_menu = "Teckenstorlek för tips: %1",
         font_size_title = "Teckenstorlek för tips",
+        font_menu = "Teckensnitt för tips: %1",
+        font_title = "Teckensnitt för tips",
+        font_default = "Standardteckensnitt", font_choose = "Välj teckensnitt: %1",
+        bold = "Feta tips", bold_short = "fet", default = "Standard",
     },
     th = {
         know = "ฉันรู้จักคำนี้แล้ว", show = "แสดงคำใบ้ Word Wise",
@@ -715,6 +930,10 @@ return {
         level_most = "5 — คำใบ้มากที่สุด",
         font_size_menu = "ขนาดฟอนต์คำใบ้: %1",
         font_size_title = "ขนาดฟอนต์คำใบ้",
+        font_menu = "ฟอนต์คำใบ้: %1",
+        font_title = "ฟอนต์คำใบ้",
+        font_default = "ฟอนต์เริ่มต้น", font_choose = "เลือกฟอนต์: %1",
+        bold = "คำใบ้ตัวหนา", bold_short = "ตัวหนา", default = "ค่าเริ่มต้น",
     },
     tr = {
         know = "Bu kelimeyi zaten biliyorum", show = "Word Wise ipucunu göster",
@@ -728,6 +947,10 @@ return {
         level_most = "5 — en çok ipucu",
         font_size_menu = "İpucu yazı tipi boyutu: %1",
         font_size_title = "İpucu yazı tipi boyutu",
+        font_menu = "İpucu yazı tipi: %1",
+        font_title = "İpucu yazı tipi",
+        font_default = "Varsayılan yazı tipi", font_choose = "Yazı tipi seç: %1",
+        bold = "Kalın ipuçları", bold_short = "kalın", default = "Varsayılan",
     },
     uk = {
         know = "Я вже знаю це слово", show = "Показати підказку Word Wise",
@@ -741,6 +964,10 @@ return {
         level_most = "5 — найбільше підказок",
         font_size_menu = "Розмір шрифту підказок: %1",
         font_size_title = "Розмір шрифту підказок",
+        font_menu = "Шрифт підказок: %1",
+        font_title = "Шрифт підказок",
+        font_default = "Типовий шрифт", font_choose = "Вибрати шрифт: %1",
+        bold = "Жирні підказки", bold_short = "жирний", default = "Типовий",
     },
     ur = {
         know = "میں یہ لفظ پہلے سے جانتا ہوں", show = "Word Wise اشارہ دکھائیں",
@@ -754,6 +981,10 @@ return {
         level_most = "5 — سب سے زیادہ اشارے",
         font_size_menu = "اشارہ فونٹ سائز: %1",
         font_size_title = "اشارہ فونٹ سائز",
+        font_menu = "اشارہ فونٹ: %1",
+        font_title = "اشارہ فونٹ",
+        font_default = "طے شدہ فونٹ", font_choose = "فونٹ منتخب کریں: %1",
+        bold = "جلی اشارے", bold_short = "جلی", default = "طے شدہ",
     },
     vi = {
         know = "Tôi đã biết từ này", show = "Hiển thị gợi ý Word Wise",
@@ -767,6 +998,10 @@ return {
         level_most = "5 — nhiều gợi ý nhất",
         font_size_menu = "Cỡ chữ gợi ý: %1",
         font_size_title = "Cỡ chữ gợi ý",
+        font_menu = "Phông chữ gợi ý: %1",
+        font_title = "Phông chữ gợi ý",
+        font_default = "Phông chữ mặc định", font_choose = "Chọn phông chữ: %1",
+        bold = "Gợi ý in đậm", bold_short = "đậm", default = "Mặc định",
     },
     zh_CN = {
         know = "我已经认识这个词", show = "显示 Word Wise 提示",
@@ -780,6 +1015,10 @@ return {
         level_most = "5 — 最多提示",
         font_size_menu = "提示字体大小：%1",
         font_size_title = "提示字体大小",
+        font_menu = "提示字体：%1",
+        font_title = "提示字体",
+        font_default = "默认字体", font_choose = "选择字体：%1",
+        bold = "提示使用粗体", bold_short = "粗体", default = "默认",
     },
     zh_TW = {
         know = "我已經認識這個詞", show = "顯示 Word Wise 提示",
@@ -793,5 +1032,9 @@ return {
         level_most = "5 — 最多提示",
         font_size_menu = "提示字型大小：%1",
         font_size_title = "提示字型大小",
+        font_menu = "提示字型：%1",
+        font_title = "提示字型",
+        font_default = "預設字型", font_choose = "選擇字型：%1",
+        bold = "提示使用粗體", bold_short = "粗體", default = "預設",
     },
 }

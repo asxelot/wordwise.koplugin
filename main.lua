@@ -21,6 +21,7 @@ local DataStorage = require("datastorage")
 local Dispatcher = require("dispatcher")
 local Event = require("ui/event")
 local Font = require("ui/font")
+local FontList = require("fontlist")
 local InfoMessage = require("ui/widget/infomessage")
 local RenderText = require("ui/rendertext")
 local SpinWidget = require("ui/widget/spinwidget")
@@ -33,6 +34,12 @@ local T = require("ffi/util").template
 local WordWiseDB = require("wordwise_db")
 local WordWiseKindle = require("wordwise_kindle")
 local WordWiseL10N = require("wordwise_l10n")
+
+-- KOReader's font picker (the one the status bar uses for its own font). Loaded
+-- defensively: on builds that lack it, the "Choose font" item is disabled and
+-- only Default + Bold remain available.
+local ok_fc, FontChooser = pcall(require, "ui/widget/fontchooser")
+if not ok_fc then FontChooser = nil end
 
 -- The plugin ships a built-in open dictionary (bundled beside this file), but a
 -- user-supplied canonical-schema database dropped into WW_DIR overrides it — so
@@ -52,6 +59,10 @@ local HINT_INTERLINE_MIN = 180
 local GLOSS_FONT_SIZE = 10        -- default hint font size (adjustable 6..20)
 local GLOSS_FONT_MIN = 6          -- selectable hint font-size range (slider)
 local GLOSS_FONT_MAX = 20
+-- Face used when the reader hasn't picked a custom gloss font. infofont is
+-- NotoSans (proportional), closer to Kindle's gloss font than the monospace
+-- infont.
+local GLOSS_FONT_DEFAULT = "infofont"
 local WORD_WALK_GUARD = 4000       -- hard cap on words scanned per page
 
 local WordWise = WidgetContainer:extend{
@@ -70,6 +81,54 @@ end
 
 function WordWise:getGlossFontSize()
     return G_reader_settings:readSetting("wordwise_gloss_font_size") or GLOSS_FONT_SIZE
+end
+
+-- Custom gloss font: the absolute path of a font file from KOReader's font list
+-- (what FontChooser returns), or nil for the default face. A saved path whose
+-- file is no longer registered (font removed, fonts folder unmounted) falls back
+-- to the default without erasing the setting, so the choice comes back if the
+-- font does. Global, like the hint level.
+function WordWise:getGlossFontFace()
+    local path = G_reader_settings:readSetting("wordwise_gloss_font_face")
+    if path and FontChooser and not FontChooser.isFontRegistered(path) then
+        return nil
+    end
+    return path
+end
+
+-- Whether glosses are drawn bold. Uses KOReader's synthetic emboldening, which
+-- works with any font (and is skipped for fonts that are already bold). Off by
+-- default. Global, like the hint level.
+function WordWise:getGlossFontBold()
+    return G_reader_settings:isTrue("wordwise_gloss_font_bold")
+end
+
+-- Absolute path of the default gloss face, so the font picker can mark it with
+-- its star. nil if it can't be resolved to a registered file.
+function WordWise:defaultGlossFontFile()
+    local name = Font.fontmap and Font.fontmap[GLOSS_FONT_DEFAULT]
+    if not name then return nil end
+    local path = FontList.fontdir .. "/" .. name
+    if FontChooser and not FontChooser.isFontRegistered(path) then return nil end
+    return path
+end
+
+-- Display name of the current gloss font for the menu ("Default" or the font's
+-- localized family name).
+function WordWise:glossFontName()
+    local path = self:getGlossFontFace()
+    local name = path and FontChooser and FontChooser.getFontNameText(path)
+    return name or self:tr("default")
+end
+
+-- (Re)build the cached gloss face from the current font + size settings. The
+-- single place the face is created, so a size change never drops a custom font.
+-- Falls back to the default face if the chosen file fails to load.
+function WordWise:buildGlossFace()
+    local size = self:getGlossFontSize()
+    local path = self:getGlossFontFace()
+    self.gloss_face = (path and Font:getFace(path, size))
+        or Font:getFace(GLOSS_FONT_DEFAULT, size)
 end
 
 -- Whether to draw the horizontal underline rule beneath each gloss. The
@@ -176,9 +235,7 @@ end
 function WordWise:init()
     self:onDispatcherRegisterActions()
     self.ui.menu:registerToMainMenu(self)
-    -- infofont is NotoSans (proportional), closer to Kindle's gloss font than
-    -- the monospace infont.
-    self.gloss_face = Font:getFace("infofont", self:getGlossFontSize())
+    self:buildGlossFace()
     self.hints = {}
     -- Register the overlay painter with ReaderView.
     self.overlay = { paintTo = function(_, bb, x, y) self:paintHints(bb, x, y) end }
@@ -490,6 +547,9 @@ function WordWise:paintHints(bb, x, y)
     local screen_w = bb:getWidth()
     local color = Blitbuffer.COLOR_BLACK
     local show_underline = self:getShowUnderline()
+    -- Measure and render with the same bold flag: emboldened glyphs are wider,
+    -- so measuring without it would mis-center, mis-clamp and mis-de-overlap.
+    local bold = self:getGlossFontBold()
 
     -- Keep glosses within the text content column, never in the page margins: a
     -- gloss centered over a word near the column edge would otherwise spill into
@@ -530,7 +590,7 @@ function WordWise:paintHints(bb, x, y)
     local ascent, descent = metrics.ascent, metrics.descent
     local items = {}
     for _, h in ipairs(self.hints) do
-        local w = RenderText:sizeUtf8Text(0, screen_w, self.gloss_face, h.text, true, false).x
+        local w = RenderText:sizeUtf8Text(0, screen_w, self.gloss_face, h.text, true, bold).x
         local tx = math.floor(h.box.x + (h.box.w - w) / 2 + 0.5)
         local max_x = right_bound - w
         if tx > max_x then tx = max_x end
@@ -582,7 +642,7 @@ function WordWise:paintHints(bb, x, y)
             if fits then
                 list[#list + 1] = { it.x0, it.x1 }
                 RenderText:renderUtf8Text(bb, it.x0, it.baseline, self.gloss_face,
-                    it.h.text, true, false, color)
+                    it.h.text, true, bold, color)
                 -- The caret always points at the word; the underline rule is
                 -- only drawn when the reader has it enabled.
                 drawWordMarker(bb, it.x0, it.x1, it.word_cx, it.marker_y, color, show_underline)
@@ -606,7 +666,24 @@ end
 function WordWise:setGlossFontSize(value)
     G_reader_settings:saveSetting("wordwise_gloss_font_size", value)
     -- rebuild the cached face; paintHints re-measures gloss widths from it
-    self.gloss_face = Font:getFace("infofont", value)
+    self:buildGlossFace()
+    self:refresh()
+end
+
+-- path = absolute font file path, or nil for the default face. Default deletes
+-- the setting rather than storing a sentinel, so it keeps tracking infofont.
+function WordWise:setGlossFontFace(path)
+    if path then
+        G_reader_settings:saveSetting("wordwise_gloss_font_face", path)
+    else
+        G_reader_settings:delSetting("wordwise_gloss_font_face")
+    end
+    self:buildGlossFace()
+    self:refresh()
+end
+
+function WordWise:setGlossFontBold(on)
+    G_reader_settings:saveSetting("wordwise_gloss_font_bold", on)
     self:refresh()
 end
 
@@ -685,9 +762,25 @@ function WordWise:getSubMenu()
         },
         {
             text_func = function()
-                return self:tr("font_size_menu", self:getGlossFontSize())
+                local text = self:glossFontName() .. ", " .. self:getGlossFontSize()
+                if self:getGlossFontBold() then
+                    text = text .. ", " .. self:tr("bold_short")
+                end
+                return self:tr("font_menu", text)
             end,
             enabled_func = function() return self:isSupportedDocument() and self:hasDB() end,
+            sub_item_table_func = function() return self:getFontSubMenu() end,
+        },
+    }
+end
+
+-- "Hint font" submenu: size, default vs. custom face, bold.
+function WordWise:getFontSubMenu()
+    return {
+        {
+            text_func = function()
+                return self:tr("font_size_menu", self:getGlossFontSize())
+            end,
             keep_menu_open = true,
             callback = function(touchmenu_instance)
                 UIManager:show(SpinWidget:new{
@@ -702,6 +795,62 @@ function WordWise:getSubMenu()
                         if touchmenu_instance then touchmenu_instance:updateItems() end
                     end,
                 })
+            end,
+            separator = true,
+        },
+        {
+            text = self:tr("font_default"),
+            radio = true,
+            checked_func = function() return self:getGlossFontFace() == nil end,
+            keep_menu_open = true,
+            callback = function(touchmenu_instance)
+                if self:getGlossFontFace() ~= nil then
+                    self:setGlossFontFace(nil)
+                end
+                if touchmenu_instance then touchmenu_instance:updateItems() end
+            end,
+        },
+        {
+            text_func = function()
+                local path = self:getGlossFontFace()
+                local name = path and FontChooser and FontChooser.getFontNameText(path)
+                return self:tr("font_choose", name or "…")
+            end,
+            radio = true,
+            checked_func = function() return self:getGlossFontFace() ~= nil end,
+            enabled_func = function() return FontChooser ~= nil end,
+            keep_menu_open = true,
+            callback = function(touchmenu_instance)
+                UIManager:show(FontChooser:new{
+                    title = self:tr("font_title"),
+                    font_file = self:getGlossFontFace() or self:defaultGlossFontFile(),
+                    default_font_file = self:defaultGlossFontFile(),
+                    keep_shown_on_apply = true, -- try fonts with a live preview
+                    callback = function(file)
+                        -- Picking the starred default file is the same as Default.
+                        if file == self:defaultGlossFontFile() then file = nil end
+                        if file ~= self:getGlossFontFace() then
+                            self:setGlossFontFace(file)
+                        end
+                        if touchmenu_instance then touchmenu_instance:updateItems() end
+                    end,
+                })
+            end,
+            -- Long-press resets to the default face, like the status bar's font.
+            hold_callback = function(touchmenu_instance)
+                if self:getGlossFontFace() ~= nil then
+                    self:setGlossFontFace(nil)
+                    if touchmenu_instance then touchmenu_instance:updateItems() end
+                end
+            end,
+            separator = true,
+        },
+        {
+            text = self:tr("bold"),
+            checked_func = function() return self:getGlossFontBold() end,
+            keep_menu_open = true,
+            callback = function()
+                self:setGlossFontBold(not self:getGlossFontBold())
             end,
         },
     }
